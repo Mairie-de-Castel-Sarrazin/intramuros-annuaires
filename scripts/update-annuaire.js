@@ -48,7 +48,6 @@ async function getBuildId(sampleActorId) {
 
         const html = await response.text();
 
-        // 1. Recherche dans __NEXT_DATA__
         const nextDataMatch = html.match(
             /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
         );
@@ -59,7 +58,6 @@ async function getBuildId(sampleActorId) {
             }
         }
 
-        // 2. Recherche alternative dans les chemins /_next/static/<buildId>/
         const staticMatch = html.match(/\/_next\/static\/([^/"'?]+)\//);
         if (staticMatch && staticMatch[1]) {
             return staticMatch[1];
@@ -86,8 +84,13 @@ async function fetchActeur(actorId, buildId) {
     const item = data?.pageProps?.item;
 
     if (!item) {
-        throw new Error(`Données introuvables (pageProps.item vide) pour l'acteur ${actorId}`);
+        throw new Error(
+            `Données introuvables (pageProps.item vide) pour l'acteur ${actorId}`
+        );
     }
+
+    const pieceJointeUrl =
+        typeof item.attachment === 'string' ? item.attachment.trim() : '';
 
     return {
         id: item.id,
@@ -95,13 +98,16 @@ async function fetchActeur(actorId, buildId) {
         categorie: item.category_name,
         description: cleanDescription(item.description),
         telephone: item.number,
+        telephone_secondaire:
+            typeof item.number2 === 'string' ? item.number2.trim() : '',
         email: item.email,
         site: item.website,
         adresse: item.address_label,
         logo: item.logo,
         cover: item.cover,
         facebook: item.facebook,
-        instagram: item.instagram
+        instagram: item.instagram,
+        piece_jointe: pieceJointeUrl || null
     };
 }
 
