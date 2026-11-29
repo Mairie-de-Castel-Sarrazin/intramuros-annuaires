@@ -1,12 +1,16 @@
 [
   {
-    "id": 391469,
-    "nom": "Ateliers Corps Enchanté",
-    "categorie": "Bien-être",
-    "telephone": "06 87 37 96 05",
-    "email": "contact@corpsenchante.fr",
-    "site": "https://corpsenchante.fr",
-    "adresse": "331 Route d'Arsague 40330 Castel-Sarrazin",
-    "logo": "https://via.placeholder.com/80"
+    "id": 386201,
+    "nom": "Au Vieux Lango",
+    "categorie": "Hébergement",
+    "description": "Hébergement touristique, gîte de France.",
+    "telephone": "0525006440",
+    "email": "",
+    "site": "",
+    "adresse": "38 Impasse de Lango 40330 Castel-Sarrazin",
+    "logo": "https://files.appli-intramuros.com/img/actor_logo/10071/d059c83116687cb2fbd0b20741f40db1_aux-vieux-.png",
+    "cover": null,
+    "facebook": "https://www.facebook.com/profile.php?id=61567414546873",
+    "instagram": ""
   }
 ]
