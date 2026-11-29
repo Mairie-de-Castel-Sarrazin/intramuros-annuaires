@@ -3,6 +3,7 @@ const path = require('path');
 
 const INPUT_PATH = path.resolve(__dirname, '../data/acteurs-economiques.json');
 const OUTPUT_PATH = path.resolve(__dirname, '../data/annuaire-acteurs.json');
+const BUILD_ID = 'app-RC006-457-g3528-261126_174019665746';
 
 function cleanDescription(html) {
     if (!html) return '';
@@ -25,58 +26,78 @@ function cleanDescription(html) {
         .trim();
 }
 
+function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchActeur(actorId) {
+    const url = `https://www.intramuros.org/_next/data/${BUILD_ID}/fiche/acteur/${actorId}.json`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status} pour l'acteur ${actorId}`);
+    }
+
+    const data = await response.json();
+    const item = data?.pageProps?.item;
+
+    if (!item) {
+        throw new Error(`Données introuvables (pageProps.item vide) pour l'acteur ${actorId}`);
+    }
+
+    return {
+        id: item.id,
+        nom: item.name,
+        categorie: item.category_name,
+        description: cleanDescription(item.description),
+        telephone: item.number,
+        email: item.email,
+        site: item.website,
+        adresse: item.address_label,
+        logo: item.logo,
+        cover: item.cover,
+        facebook: item.facebook,
+        instagram: item.instagram
+    };
+}
+
 async function main() {
     try {
         const actorsFile = JSON.parse(fs.readFileSync(INPUT_PATH, 'utf8'));
-        const actorId = actorsFile.actors[0];
+        const actorIds = Array.isArray(actorsFile.actors) ? actorsFile.actors : [];
 
-        console.log(`Téléchargement acteur ${actorId}`);
-
-        const response = await fetch(
-            `https://www.intramuros.org/_next/data/app-RC006-457-g3528-261126_174019665746/fiche/acteur/${actorId}.json`
-        );
-
-        console.log('Status:', response.status);
-        console.log('Content-Type:', response.headers.get('content-type'));
-
-        if (!response.ok) {
-            throw new Error(`Erreur HTTP ${response.status}`);
+        if (actorIds.length === 0) {
+            throw new Error('Aucun ID trouvé dans actorsFile.actors');
         }
 
-        const data = await response.json();
-        const item = data?.pageProps?.item;
+        console.log(`Traitement de ${actorIds.length} acteur(s)...`);
 
-        if (!item) {
-            throw new Error('Données acteur introuvables dans pageProps.item');
+        const annuaire = [];
+        let errorsCount = 0;
+
+        for (const actorId of actorIds) {
+            try {
+                console.log(`Téléchargement acteur ${actorId}...`);
+                const acteur = await fetchActeur(actorId);
+                annuaire.push(acteur);
+            } catch (err) {
+                errorsCount++;
+                console.error(`⚠️ Ignoré (${actorId}) : ${err.message}`);
+            }
+
+            await sleep(150);
         }
-
-        const acteur = {
-            id: item.id,
-            nom: item.name,
-            categorie: item.category_name,
-            description: cleanDescription(item.description),
-            telephone: item.number,
-            email: item.email,
-            site: item.website,
-            adresse: item.address_label,
-            logo: item.logo,
-            cover: item.cover,
-            facebook: item.facebook,
-            instagram: item.instagram
-        };
-
-        console.log(acteur);
 
         fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
         fs.writeFileSync(
             OUTPUT_PATH,
-            JSON.stringify([acteur], null, 2),
+            JSON.stringify(annuaire, null, 2),
             'utf8'
         );
 
-        console.log('✅ Annuaire généré :', OUTPUT_PATH);
+        console.log(`✅ Annuaire généré : ${annuaire.length}/${actorIds.length} acteur(s) enregistrés (${errorsCount} erreur(s)).`);
     } catch (error) {
-        console.error('❌ Erreur :', error);
+        console.error('❌ Erreur critique :', error);
         process.exitCode = 1;
     }
 }
