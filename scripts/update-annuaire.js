@@ -17,7 +17,7 @@ async function main() {
     );
 
     const response = await fetch(
-        `https://www.intramuros.org/_next/data/app-RC006-433-g6a0b-261106_195914949932/fiche/acteur/${actorId}.json`
+        `https://www.intramuros.org/_next/data/app-RC006-457-g3528-261126_174019665746/fiche/acteur/${actorId}.json`
     );
 
     console.log(
