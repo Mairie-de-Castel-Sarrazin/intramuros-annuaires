@@ -5,13 +5,15 @@
     "categorie": "Hébergement",
     "description": "Hébergement touristique, gîte de France.",
     "telephone": "0525006440",
+    "telephone_secondaire": "0685369110",
     "email": "",
     "site": "",
     "adresse": "38 Impasse de Lango 40330 Castel-Sarrazin",
     "logo": "https://files.appli-intramuros.com/img/actor_logo/10071/d059c83116687cb2fbd0b20741f40db1_aux-vieux-.png",
     "cover": null,
     "facebook": "https://www.facebook.com/profile.php?id=61567414546873",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": "https://files.appli-intramuros.com/files/actor_attachment/10071/202688174456255802_scan2026080627_06082026104427pdf.pdf"
   },
   {
     "id": 391469,
@@ -19,13 +21,15 @@
     "categorie": "Bien-être",
     "description": "Je suis Carine Lefebvre, mon entreprise s&#39;appelle les Ateliers Corps Enchanté, J&#39;enseigne le yoga et le chant en cours individuel et collectifs, en présentiel et en ligne. Je propose également un accompagnement pour les futurs parents avec du chant prénatal et un accompagnement de yoga pour le périnée.",
     "telephone": "06 87 37 96 05",
+    "telephone_secondaire": "",
     "email": "contact@corpsenchante.fr",
     "site": "https://corpsenchante.fr/",
     "adresse": "331 Route d'Arsague 40330 Castel-Sarrazin",
     "logo": "https://files.appli-intramuros.com/img/actor_logo/10071/e9e67689cbca32d0712ebeb101e72d49_ateliers-c.jpg",
     "cover": "https://files.appli-intramuros.com/img/actor_cover/10071/359857f4826df06cef7b88d7fb1bb51d_ateliers-c.jpg",
     "facebook": "https://www.facebook.com/corpsenchante",
-    "instagram": "https://instagram.com/carine.perinee.enchante"
+    "instagram": "https://instagram.com/carine.perinee.enchante",
+    "piece_jointe": null
   },
   {
     "id": 386188,
@@ -33,13 +37,15 @@
     "categorie": "Artisanat local",
     "description": "",
     "telephone": "",
+    "telephone_secondaire": "",
     "email": "guillaumeducasse40cdc@gmail.com",
     "site": "http://guillaumeducasseknives.com",
     "adresse": "Impasse du Hâ 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386187,
@@ -47,13 +53,15 @@
     "categorie": "Paysagiste",
     "description": "",
     "telephone": "",
+    "telephone_secondaire": "",
     "email": "",
     "site": "",
     "adresse": "Route d'Arsague 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "https://www.facebook.com/profile.php?id=61587613223372",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386186,
@@ -61,13 +69,15 @@
     "categorie": "Produits fermiers",
     "description": "",
     "telephone": "0558898798",
+    "telephone_secondaire": "0688935675",
     "email": "fermevieuxbourg@gmail.com",
     "site": "http://fermevieuxbourg.com",
     "adresse": "475 Route du Vieux-Bourg 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "https://www.facebook.com/fermevieuxbourg",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386185,
@@ -75,13 +85,15 @@
     "categorie": "Produits fermiers",
     "description": "",
     "telephone": "",
+    "telephone_secondaire": "",
     "email": "ducasse.laurentpeyra@wanadoo.fr",
     "site": "",
     "adresse": "500 Route des Pyrénées 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386184,
@@ -89,13 +101,15 @@
     "categorie": "Paysagiste",
     "description": "",
     "telephone": "0535969659",
+    "telephone_secondaire": "",
     "email": "contact@qmentretien.fr",
     "site": "https://qmentretien.fr/",
     "adresse": "729 Route de Donzacq 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386183,
@@ -103,13 +117,15 @@
     "categorie": "Garage",
     "description": "",
     "telephone": "0558550046",
+    "telephone_secondaire": "",
     "email": "contact@efg-biker.fr",
     "site": "http://www.efg-biker.fr",
     "adresse": "50 Route des Pyrénées 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386182,
@@ -117,13 +133,15 @@
     "categorie": "Matériel agricole",
     "description": "",
     "telephone": "0775666886",
+    "telephone_secondaire": "",
     "email": "",
     "site": "",
     "adresse": "ROUTE DEPARTEMENTALE 15 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386181,
@@ -131,13 +149,15 @@
     "categorie": "Maçonnerie",
     "description": "",
     "telephone": "0558898754",
+    "telephone_secondaire": "",
     "email": "",
     "site": "",
     "adresse": "LIEU-DIT LARTIGAU 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386180,
@@ -145,13 +165,15 @@
     "categorie": "Divers",
     "description": "",
     "telephone": "0558893811",
+    "telephone_secondaire": "",
     "email": "ixil@ixil.com",
     "site": "",
     "adresse": "LE POUY 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386178,
@@ -159,13 +181,15 @@
     "categorie": "Maçonnerie",
     "description": "",
     "telephone": "0558898648",
+    "telephone_secondaire": "",
     "email": "",
     "site": "",
     "adresse": "FOURCADE 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386177,
@@ -173,13 +197,15 @@
     "categorie": "Produits du terroir",
     "description": "",
     "telephone": "0558553855",
+    "telephone_secondaire": "",
     "email": "secretariat@castelfoiegras.fr",
     "site": "http://www.castelfoiegras.com",
     "adresse": "905  ROUTE DES PYRENEES 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "https://www.facebook.com/castelfoiegras40",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386176,
@@ -187,13 +213,15 @@
     "categorie": "Paysagiste",
     "description": "",
     "telephone": "0689386898",
+    "telephone_secondaire": "",
     "email": "lassegue.romain@gmail.com",
     "site": "",
     "adresse": "711  ROUTE DE YERRE 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "https://www.facebook.com/profile.php?id=100040251494171",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386175,
@@ -201,13 +229,15 @@
     "categorie": "Producteurs locaux",
     "description": "",
     "telephone": "0558898798",
+    "telephone_secondaire": "",
     "email": "",
     "site": "",
     "adresse": "475  ROUTE DU VIEUX BOURG 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386174,
@@ -215,13 +245,15 @@
     "categorie": "Primeur, Fruits et Légumes",
     "description": "",
     "telephone": "0680732137",
+    "telephone_secondaire": "",
     "email": "florian.berthault@orange.fr",
     "site": "",
     "adresse": "320  ROUTE DE L EGLISE 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   },
   {
     "id": 386173,
@@ -229,12 +261,14 @@
     "categorie": "Industrie",
     "description": "",
     "telephone": "0558893123",
+    "telephone_secondaire": "",
     "email": "castel-palettes@wanadoo.fr",
     "site": "http://www.castel-palettes-dax.fr",
     "adresse": "172  ROUTE DES PYRENEES 40330 CASTEL-SARRAZIN",
     "logo": null,
     "cover": null,
     "facebook": "",
-    "instagram": ""
+    "instagram": "",
+    "piece_jointe": null
   }
 ]
