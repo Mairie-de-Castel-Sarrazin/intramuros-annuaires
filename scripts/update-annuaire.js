@@ -33,8 +33,6 @@ async function main() {
     const text =
         await response.text();
 
-    fs.writeFileSync('debug.html', text);
-
     console.log(
         text.substring(0, 1000)
     );
