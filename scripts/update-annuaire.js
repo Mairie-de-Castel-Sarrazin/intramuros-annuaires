@@ -3,7 +3,7 @@ const path = require('path');
 
 const INPUT_PATH = path.resolve(__dirname, '../data/acteurs-economiques.json');
 const OUTPUT_PATH = path.resolve(__dirname, '../data/annuaire-acteurs.json');
-const BUILD_ID = 'app-RC006-457-g3528-261126_174019665746';
+const FALLBACK_BUILD_ID = 'app-RC006-457-g3528-261126_174019665746';
 
 function cleanDescription(html) {
     if (!html) return '';
@@ -30,8 +30,52 @@ function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchActeur(actorId) {
-    const url = `https://www.intramuros.org/_next/data/${BUILD_ID}/fiche/acteur/${actorId}.json`;
+async function getBuildId(sampleActorId) {
+    try {
+        const targetUrl = sampleActorId
+            ? `https://www.intramuros.org/fiche/acteur/${sampleActorId}`
+            : 'https://www.intramuros.org/';
+
+        const response = await fetch(targetUrl, {
+            headers: {
+                'User-Agent': 'Mozilla/5.0'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const html = await response.text();
+
+        // 1. Recherche dans __NEXT_DATA__
+        const nextDataMatch = html.match(
+            /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
+        );
+        if (nextDataMatch && nextDataMatch[1]) {
+            const nextData = JSON.parse(nextDataMatch[1]);
+            if (nextData?.buildId) {
+                return nextData.buildId;
+            }
+        }
+
+        // 2. Recherche alternative dans les chemins /_next/static/<buildId>/
+        const staticMatch = html.match(/\/_next\/static\/([^/"'?]+)\//);
+        if (staticMatch && staticMatch[1]) {
+            return staticMatch[1];
+        }
+
+        throw new Error('buildId non trouvé dans le HTML');
+    } catch (err) {
+        console.warn(
+            `⚠️ Impossible de récupérer le buildId dynamiquement (${err.message}). Utilisation du buildId de secours.`
+        );
+        return FALLBACK_BUILD_ID;
+    }
+}
+
+async function fetchActeur(actorId, buildId) {
+    const url = `https://www.intramuros.org/_next/data/${buildId}/fiche/acteur/${actorId}.json`;
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -70,6 +114,8 @@ async function main() {
             throw new Error('Aucun ID trouvé dans actorsFile.actors');
         }
 
+        const buildId = await getBuildId(actorIds[0]);
+        console.log(`Build ID utilisé : ${buildId}`);
         console.log(`Traitement de ${actorIds.length} acteur(s)...`);
 
         const annuaire = [];
@@ -78,7 +124,7 @@ async function main() {
         for (const actorId of actorIds) {
             try {
                 console.log(`Téléchargement acteur ${actorId}...`);
-                const acteur = await fetchActeur(actorId);
+                const acteur = await fetchActeur(actorId, buildId);
                 annuaire.push(acteur);
             } catch (err) {
                 errorsCount++;
@@ -95,7 +141,9 @@ async function main() {
             'utf8'
         );
 
-        console.log(`✅ Annuaire généré : ${annuaire.length}/${actorIds.length} acteur(s) enregistrés (${errorsCount} erreur(s)).`);
+        console.log(
+            `✅ Annuaire généré : ${annuaire.length}/${actorIds.length} acteur(s) enregistrés (${errorsCount} erreur(s)).`
+        );
     } catch (error) {
         console.error('❌ Erreur critique :', error);
         process.exitCode = 1;
