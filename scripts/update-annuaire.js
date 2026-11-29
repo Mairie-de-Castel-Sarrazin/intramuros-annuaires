@@ -30,42 +30,12 @@ async function main() {
         response.headers.get('content-type')
     );
 
-    const data =
-    await response.json();
+    const text =
+        await response.text();
 
-	const item =
-    data.pageProps.item;
-	
-	const acteur = {
-    id: item.id,
-    nom: item.name,
-    categorie: item.category_name,
-    description: item.description,
-    telephone: item.number,
-    email: item.email,
-    site: item.website,
-    adresse: item.address_label,
-    logo: item.logo,
-    cover: item.cover,
-    facebook: item.facebook,
-    instagram: item.instagram
-	};
-	
-	console.log(acteur);
-	
-	fs.writeFileSync(
-    'data/annuaire-acteurs.json',
-    JSON.stringify(
-        [acteur],
-        null,
-        2
-    ),
-    'utf8'
-);
-
-console.log(
-    '✅ Annuaire généré'
-);
+    console.log(
+        text.substring(0, 1000)
+    );
 
 }
 
