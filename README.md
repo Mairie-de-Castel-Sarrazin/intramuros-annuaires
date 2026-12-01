@@ -7,8 +7,7 @@ Annuaire Castel-Sarrazin
 Ce projet permet de publier sur le site internet de la commune les annuaires :
 - des associations ;
 - des acteurs économiques ;
-- des commerces ;
-- des artisans et services locaux.
+- des services à la personne;
 Les données sont issues des fiches publiques IntraMuros et sont mises en forme pour une consultation simple sur le site internet communal.
 ---
 
@@ -21,5 +20,6 @@ Objectifs
 --- 
 
 Statut
-🚧 Projet en cours de développement
+🚧 Acteurs économiques OK
+🚧 A faire : Associations
 ---
