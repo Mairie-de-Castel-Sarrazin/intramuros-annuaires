@@ -78,7 +78,7 @@ async function main() {
             throw new Error('Aucun ID trouvé dans actorsFile.actors');
         }
 
-        const buildId = BUILD_ID;
+        const buildId = FALLBACK_BUILD_ID;
         console.log(`Build ID utilisé : ${buildId}`);
         console.log(`Traitement de ${actorIds.length} acteur(s)...`);
 
