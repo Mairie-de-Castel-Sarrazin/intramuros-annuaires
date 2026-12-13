@@ -140,7 +140,16 @@ async function main() {
             await sleep(150);
         }
 
-        fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+        // Sécurité : ne jamais écraser l'annuaire si aucune fiche
+		// n'a pu être récupérée.
+		if (annuaire.length === 0) {
+			throw new Error(
+				`Aucune fiche récupérée sur ${actorIds.length}. ` +
+				`Le fichier JSON existant est conservé. ` +
+				`Vérifier le Build ID ou l'API IntraMuros.`
+			);
+		}
+		fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
         fs.writeFileSync(
             OUTPUT_PATH,
             JSON.stringify(annuaire, null, 2),
