@@ -144,7 +144,7 @@ async function main() {
             throw new Error('Aucun ID trouvé dans actorsFile.actors');
         }
 
-        const buildId = await getBuildId(actorIds[0]);
+        const buildId = 'app-RC006-461-g9609-261210_153639603736';
         console.log(`Build ID utilisé : ${buildId}`);
         console.log(`Traitement de ${actorIds.length} acteur(s)...`);
 
