@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const INPUT_PATH = path.resolve(__dirname, '../data/acteurs-economiques.json');
-const OUTPUT_PATH = path.resolve(__dirname, '../data/annuaire-acteurs.json');
-const FALLBACK_BUILD_ID = 'app-RC006-457-g3528-261126_174019665746';
+const INPUT_PATH = path.resolve(__dirname, '../data/associations.json');
+const OUTPUT_PATH = path.resolve(__dirname, '../data/annuaire-associations.json');
+const FALLBACK_BUILD_ID = 'app-RC006-461-g9609-261210_153639603736';
 
 function cleanDescription(html) {
     if (!html) return '';
@@ -28,72 +28,6 @@ function cleanDescription(html) {
 
 function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-async function getBuildId(sampleActorId) {
-  const targetUrl = sampleActorId
-    ? `https://www.intramuros.org/fiche/acteur/${sampleActorId}`
-    : 'https://www.intramuros.org/';
-
-  console.log(`🔎 Recherche du Build ID : ${targetUrl}`);
-
-  const response = await fetch(targetUrl, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0',
-      'Accept': 'text/html'
-    }
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      `Impossible de charger IntraMuros : HTTP ${response.status}`
-    );
-  }
-
-  const html = await response.text();
-
-  // Méthode 1 : données Next.js
-  const nextDataMatch = html.match(
-    /<script\b(?=[^>]*\bid=["']__NEXT_DATA__["'])[^>]*>([\s\S]*?)<\/script>/i
-  );
-
-  if (nextDataMatch) {
-    try {
-      const nextData = JSON.parse(nextDataMatch[1]);
-
-      if (nextData.buildId) {
-        console.log('✅ Build ID récupéré via __NEXT_DATA__');
-        return nextData.buildId;
-      }
-    } catch (error) {
-      console.warn(
-        `⚠️ Lecture de __NEXT_DATA__ impossible : ${error.message}`
-      );
-    }
-  }
-
-  // Méthode 2 : recherche du manifeste Next.js
-  const manifestMatch = html.match(
-    /\/_next\/static\/([^/"'?]+)\/_buildManifest\.js/
-  );
-
-  if (manifestMatch) {
-    console.log('✅ Build ID récupéré via _buildManifest.js');
-    return manifestMatch[1];
-  }
-
-  // Diagnostic si aucune méthode ne fonctionne
-  console.error(
-    `❌ Build ID introuvable. HTML reçu : ${html.length} caractères.`
-  );
-
-  console.error(
-    `Début du HTML : ${html.substring(0, 300)}`
-  );
-
-  throw new Error(
-    'Impossible de récupérer le Build ID actuel d’IntraMuros.'
-  );
 }
 
 async function fetchActeur(actorId, buildId) {
@@ -144,7 +78,7 @@ async function main() {
             throw new Error('Aucun ID trouvé dans actorsFile.actors');
         }
 
-        const buildId = 'app-RC006-461-g9609-261210_153639603736';
+        const buildId = BUILD_ID;
         console.log(`Build ID utilisé : ${buildId}`);
         console.log(`Traitement de ${actorIds.length} acteur(s)...`);
 
@@ -164,14 +98,15 @@ async function main() {
             await sleep(150);
         }
 
-        // Sécurité : ne jamais écraser l'annuaire si aucune fiche
-		// n'a pu être récupérée.
-		if (annuaire.length === 0) {
-			throw new Error(
-				`Aucune fiche récupérée sur ${actorIds.length}. ` +
-				`Le fichier JSON existant est conservé. ` +
-				`Vérifier le Build ID ou l'API IntraMuros.`
-			);
+        // Sécurité : ne pas remplacer l'annuaire
+		// si une ou plusieurs fiches n'ont pas été récupérées.
+
+		if (errorsCount > 0 || annuaire.length !== actorIds.length) {
+  			throw new Error(
+   				 `Mise à jour annulée : ${annuaire.length}/${actorIds.length} ` +
+    			`associations récupérées. ` +
+    			`Le fichier JSON existant est conservé.`
+  			);
 		}
 		fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
         fs.writeFileSync(
