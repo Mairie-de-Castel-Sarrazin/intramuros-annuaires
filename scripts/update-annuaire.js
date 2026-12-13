@@ -31,45 +31,69 @@ function sleep(ms) {
 }
 
 async function getBuildId(sampleActorId) {
-    try {
-        const targetUrl = sampleActorId
-            ? `https://www.intramuros.org/fiche/acteur/${sampleActorId}`
-            : 'https://www.intramuros.org/';
+  const targetUrl = sampleActorId
+    ? `https://www.intramuros.org/fiche/acteur/${sampleActorId}`
+    : 'https://www.intramuros.org/';
 
-        const response = await fetch(targetUrl, {
-            headers: {
-                'User-Agent': 'Mozilla/5.0'
-            }
-        });
+  console.log(`🔎 Recherche du Build ID : ${targetUrl}`);
 
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-
-        const html = await response.text();
-
-        const nextDataMatch = html.match(
-            /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
-        );
-        if (nextDataMatch && nextDataMatch[1]) {
-            const nextData = JSON.parse(nextDataMatch[1]);
-            if (nextData?.buildId) {
-                return nextData.buildId;
-            }
-        }
-
-        const staticMatch = html.match(/\/_next\/static\/([^/"'?]+)\//);
-        if (staticMatch && staticMatch[1]) {
-            return staticMatch[1];
-        }
-
-        throw new Error('buildId non trouvé dans le HTML');
-    } catch (err) {
-        console.warn(
-            `⚠️ Impossible de récupérer le buildId dynamiquement (${err.message}). Utilisation du buildId de secours.`
-        );
-        return FALLBACK_BUILD_ID;
+  const response = await fetch(targetUrl, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0',
+      'Accept': 'text/html'
     }
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Impossible de charger IntraMuros : HTTP ${response.status}`
+    );
+  }
+
+  const html = await response.text();
+
+  // Méthode 1 : données Next.js
+  const nextDataMatch = html.match(
+    /<script\b(?=[^>]*\bid=["']__NEXT_DATA__["'])[^>]*>([\s\S]*?)<\/script>/i
+  );
+
+  if (nextDataMatch) {
+    try {
+      const nextData = JSON.parse(nextDataMatch[1]);
+
+      if (nextData.buildId) {
+        console.log('✅ Build ID récupéré via __NEXT_DATA__');
+        return nextData.buildId;
+      }
+    } catch (error) {
+      console.warn(
+        `⚠️ Lecture de __NEXT_DATA__ impossible : ${error.message}`
+      );
+    }
+  }
+
+  // Méthode 2 : recherche du manifeste Next.js
+  const manifestMatch = html.match(
+    /\/_next\/static\/([^/"'?]+)\/_buildManifest\.js/
+  );
+
+  if (manifestMatch) {
+    console.log('✅ Build ID récupéré via _buildManifest.js');
+    return manifestMatch[1];
+  }
+
+  // Diagnostic si aucune méthode ne fonctionne
+  console.error(
+    `❌ Build ID introuvable. HTML reçu : ${html.length} caractères.`
+  );
+
+  console.error(
+    `Début du HTML : ${html.substring(0, 300)}`
+  );
+
+  throw new Error(
+    'Impossible de récupérer le Build ID actuel d’IntraMuros.'
+  );
 }
 
 async function fetchActeur(actorId, buildId) {
